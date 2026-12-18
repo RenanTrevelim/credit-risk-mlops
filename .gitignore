@@ -1,0 +1,18 @@
+﻿# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.env
+
+# Dados: só a estrutura de pastas vai para o Git
+data/*/*
+!data/*/.gitkeep
+
+# MLflow e modelos
+mlruns/
+mlartifacts/
+mlflow.db
+*.pkl
+*.joblib

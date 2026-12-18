@@ -1,0 +1,16 @@
+﻿pandas
+numpy
+pyarrow
+scikit-learn
+xgboost
+mlflow
+shap
+matplotlib
+seaborn
+fastapi
+uvicorn
+requests
+streamlit
+plotly
+jupyter
+pytest
