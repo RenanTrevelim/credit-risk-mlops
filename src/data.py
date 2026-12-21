@@ -14,7 +14,7 @@ PASTA_PROJETO = Path(__file__).resolve().parent.parent
 
 CAMINHO_RAW = PASTA_PROJETO / "data" / "raw" / "risk_credit.csv"
 CAMINHO_SILVER = PASTA_PROJETO / "data" / "silver" / "clientes.parquet"
-CAMINHO_GOLD = PASTA_PROJETO / "data" / "gold"
+CAMINHO_GOLD = PASTA_PROJETO / "data" / "gold" / "clientes_gold.parquet"
 
 # Transformando os nomes das colunas
 NOMES_COLUNAS = {
@@ -56,15 +56,29 @@ def verificar_qualidade(dados):
     for coluna, pct in nulos[nulos > 0].items():
         print(f"Vazios em {coluna}: {pct:.2%} (preenchidos no modelo, com a mediana do treino)")
 
+def criar_gold(silver):
+    """Cria as features - total de atrasos e atrasos graves"""
+
+    gold = silver.copy()
+    gold["total_atrasos"] = gold["atrasos_30_59_dias"] + gold["atrasos_60_89_dias"] + gold["atrasos_90_dias"]
+    gold["atraso_grave"] = (gold["atrasos_90_dias"] > 0).astype(int)
+
+    print(f"Gold: {len(gold)} clientes | {gold.shape[1] -1 } features + alvo")
+
+    return gold
+
 
 def main():
 
     silver = criar_silver()
     verificar_qualidade(silver)
+    gold = criar_gold(silver)
 
     silver.to_parquet(CAMINHO_SILVER, index=False)
+    gold.to_parquet(CAMINHO_GOLD, index=False)
 
     print(f"\nSalvo: {CAMINHO_SILVER.relative_to(PASTA_PROJETO)}")
+    print(f"\nSalvo: {CAMINHO_GOLD.relative_to(PASTA_PROJETO)}")
 
 
 if __name__ == "__main__":
